@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Security Responder Dashboard - FUW Smart Emergency Response</title>
+<!-- Tailwind CSS v3 CDN with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fuw-navy': '#1E3A5F',
+            'fuw-crimson': '#DC2626',
+            'fuw-crimson-dark': '#991B1B',
+            'fuw-bg': '#F2F2F6',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="radar-animation">
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.7;
+      }
+      70% {
+        transform: scale(1.25);
+        opacity: 0.15;
+      }
+      100% {
+        transform: scale(0.85);
+        opacity: 0.7;
+      }
+    }
+    .animate-radar {
+      animation: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body class="bg-[#F2F2F6] text-slate-900 antialiased min-h-screen flex justify-center">
+<!-- Mobile App Shell Container (iOS Mobile Viewport) -->
+<div class="w-full max-w-[430px] bg-white min-h-screen shadow-xl flex flex-col relative overflow-x-hidden" data-purpose="mobile-screen-container">
+<!-- BEGIN: TopHeader -->
+<header class="bg-white border-b border-slate-200 px-4 pt-3 pb-3 sticky top-0 z-20">
+<h1 class="text-center text-[17px] font-bold text-slate-900 tracking-tight">
+        Security Responder Dashboard
+      </h1>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: EmergencyAlertBanner -->
+<!-- Crimson red alert banner for active high-priority security threat -->
+<section class="bg-[#991B1B] text-white px-3.5 py-2.5 flex items-center justify-between gap-2.5" data-purpose="emergency-alert-banner" id="emergency-banner">
+<div class="flex items-center gap-2.5 min-w-0">
+<!-- Warning Triangle Icon -->
+<svg aria-hidden="true" class="w-5 h-5 text-red-200 shrink-0" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" fill-rule="evenodd"></path>
+</svg>
+<p class="text-xs font-bold tracking-wide uppercase leading-snug">
+          NEW EMERGENCY: SECURITY THREAT - HOSTEL C
+        </p>
+</div>
+<!-- Dismiss Banner Button -->
+<button aria-label="Dismiss alert" class="text-red-200 hover:text-white p-1 rounded-md transition-colors shrink-0" id="close-banner-btn" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</section>
+<!-- END: EmergencyAlertBanner -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col bg-[#F2F2F6]">
+<!-- BEGIN: LiveIncidentMap -->
+<!-- Live incident mini-map with radial distress circle -->
+<section class="relative w-full h-52 bg-slate-200 overflow-hidden border-b border-slate-200" data-purpose="live-incident-map">
+<!-- Stylized Campus Vector Map -->
+<svg aria-label="Live Campus Incident Map" class="w-full h-full object-cover" preserveaspectratio="xMidYMid slice" viewbox="0 0 400 220">
+<!-- Map Base -->
+<rect fill="#E5E7EB" height="220" width="400"></rect>
+<!-- Campus Roads -->
+<path d="M-10 45 L410 85" fill="none" stroke="#FFFFFF" stroke-width="10"></path>
+<path d="M-10 155 L410 115" fill="none" stroke="#FFFFFF" stroke-width="8"></path>
+<path d="M95 -10 L65 230" fill="none" stroke="#FFFFFF" stroke-width="10"></path>
+<path d="M235 -10 L265 230" fill="none" stroke="#FFFFFF" stroke-width="12"></path>
+<path d="M340 -10 L315 230" fill="none" stroke="#FFFFFF" stroke-width="7"></path>
+<!-- Campus Buildings -->
+<rect fill="#CBD5E1" height="28" rx="3" width="48" x="115" y="20"></rect>
+<rect fill="#CBD5E1" height="35" rx="3" width="42" x="175" y="15"></rect>
+<rect fill="#CBD5E1" height="40" rx="3" width="38" x="280" y="25"></rect>
+<rect fill="#CBD5E1" height="38" rx="3" width="55" x="110" y="80"></rect>
+<rect fill="#94A3B8" height="34" rx="3" width="45" x="180" y="82"></rect>
+<rect fill="#CBD5E1" height="28" rx="3" width="45" x="275" y="95"></rect>
+<rect fill="#CBD5E1" height="35" rx="3" width="60" x="115" y="150"></rect>
+<rect fill="#CBD5E1" height="42" rx="3" width="50" x="285" y="145"></rect>
+<!-- Radial Distress Circle -->
+<g transform="translate(202, 99)">
+<circle class="animate-radar" fill="#DC2626" fill-opacity="0.16" r="46" stroke="#DC2626" stroke-opacity="0.45" stroke-width="1.5"></circle>
+<circle fill="#DC2626" fill-opacity="0.22" r="26"></circle>
+<circle fill="#DC2626" r="8" stroke="#FFFFFF" stroke-width="2.5"></circle>
+</g>
+</svg>
+</section>
+<!-- END: LiveIncidentMap -->
+<!-- Content Wrapper -->
+<div class="p-4 space-y-5 flex-1 bg-white">
+<!-- BEGIN: ResponderActions -->
+<section data-purpose="responder-actions">
+<h2 class="text-sm font-bold text-slate-900 mb-3">Responder Actions</h2>
+<div class="space-y-2.5">
+<!-- Acknowledge Button (Crimson Red) -->
+<button class="w-full py-3 px-4 rounded-lg bg-[#DC2626] hover:bg-red-700 active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all" id="btn-acknowledge" type="button">
+              ACKNOWLEDGE
+            </button>
+<!-- Dispatch Patrol Button (Deep Blue) -->
+<button class="w-full py-3 px-4 rounded-lg bg-[#2563EB] hover:bg-blue-700 active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all" id="btn-dispatch" type="button">
+              DISPATCH PATROL / NAVIGATE
+            </button>
+<!-- Update Status Button (Outlined) -->
+<button class="w-full py-3 px-4 rounded-lg bg-white hover:bg-slate-50 active:scale-[0.99] text-[#1E3A5F] border border-slate-300 text-xs font-bold uppercase tracking-wider transition-all" id="btn-status" type="button">
+              UPDATE STATUS: EN ROUTE
+            </button>
+</div>
+</section>
+<!-- END: ResponderActions -->
+<!-- BEGIN: ReportsRecording -->
+<!-- Audio evidence playback bar with waveform -->
+<section data-purpose="reports-recording">
+<h2 class="text-sm font-bold text-slate-900 mb-2.5">Reports Recording</h2>
+<div class="bg-[#F2F2F6] border border-slate-200 rounded-xl px-3.5 py-3 flex items-center gap-3">
+<!-- Play/Pause Button -->
+<button aria-label="Play audio recording" class="w-9 h-9 rounded-full bg-[#DC2626] hover:bg-red-700 text-white flex items-center justify-center shrink-0 shadow-sm transition-colors" id="audio-play-btn" type="button">
+<svg class="w-4 h-4 ml-0.5" fill="currentColor" id="play-icon" viewbox="0 0 20 20">
+<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path>
+</svg>
+</button>
+<!-- Audio Waveform Bars -->
+<div aria-hidden="true" class="flex-1 flex items-center justify-between gap-[3px] h-7">
+<span class="w-1 bg-slate-400 rounded-full h-2"></span>
+<span class="w-1 bg-slate-400 rounded-full h-4"></span>
+<span class="w-1 bg-slate-500 rounded-full h-6"></span>
+<span class="w-1 bg-slate-400 rounded-full h-3"></span>
+<span class="w-1 bg-slate-500 rounded-full h-5"></span>
+<span class="w-1 bg-slate-400 rounded-full h-7"></span>
+<span class="w-1 bg-slate-500 rounded-full h-4"></span>
+<span class="w-1 bg-slate-400 rounded-full h-2.5"></span>
+<span class="w-1 bg-slate-500 rounded-full h-6"></span>
+<span class="w-1 bg-slate-400 rounded-full h-3.5"></span>
+<span class="w-1 bg-slate-400 rounded-full h-5"></span>
+<span class="w-1 bg-slate-500 rounded-full h-7"></span>
+<span class="w-1 bg-slate-400 rounded-full h-4"></span>
+<span class="w-1 bg-slate-400 rounded-full h-2"></span>
+<span class="w-1 bg-slate-500 rounded-full h-5"></span>
+<span class="w-1 bg-slate-400 rounded-full h-3"></span>
+<span class="w-1 bg-slate-400 rounded-full h-4"></span>
+<span class="w-1 bg-slate-400 rounded-full h-2"></span>
+</div>
+<!-- Duration Timestamp -->
+<span class="text-xs font-medium text-slate-600 tabular-nums shrink-0" id="audio-timer">
+              00:00
+            </span>
+</div>
+</section>
+<!-- END: ReportsRecording -->
+<!-- BEGIN: PhotoEvidence -->
+<section data-purpose="photo-evidence">
+<h2 class="text-sm font-bold text-slate-900 mb-2.5">Photo Evidence</h2>
+<div class="flex items-center gap-3">
+<img alt="Photo evidence of Hostel C incident" class="w-20 h-20 rounded-lg object-cover border border-slate-200 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGfBYrCPi0L5BPEBNKPAWEwllddwEM7i0tJB1uk9Gjxxj-cDT4U6BmRurFWACcaZCyut0OSDPguDmvJclb7UJZAOBX6FphKjnaBb5qc7C8TFdCypnWQvpkKmwfscwLNUjT-dYS3ZH7k5saq9jggijF-uwSZZkgp8uWJ_zXvQ7xM-LZvz2DjfgBHf_KrVOy9PMUm_Uab7WjymArOE70eXhkgth3Q1ySNBZNIU-RchCo"/>
+</div>
+</section>
+<!-- END: PhotoEvidence -->
+</div>
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- Interactive Behavior Scripts -->
+<script data-purpose="banner-dismiss">
+    // Allow responder to dismiss the top emergency alert banner
+    document.getElementById('close-banner-btn').addEventListener('click', function () {
+      const banner = document.getElementById('emergency-banner');
+      if (banner) {
+        banner.style.display = 'none';
+      }
+    });
+  </script>
+<script data-purpose="responder-actions-handler">
+    // Provide visual feedback when responder clicks action buttons
+    const ackBtn = document.getElementById('btn-acknowledge');
+    ackBtn.addEventListener('click', function () {
+      this.textContent = 'ACKNOWLEDGED ✓';
+      this.classList.remove('bg-[#DC2626]', 'hover:bg-red-700');
+      this.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+    });
+  </script>
+</body></html>

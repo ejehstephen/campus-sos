@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Incident Logs &amp; Contacts - FUW Campus Emergency Response</title>
+<!-- Tailwind CSS v3 with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for FUW Brand Colors -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fuw-navy': '#1B2A4A',
+            'fuw-crimson': '#D32F2F',
+            'fuw-bg': '#F2F2F6',
+            'fuw-card': '#FFFFFF',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for iOS Safe Area & Subtle Shadows -->
+<style data-purpose="mobile-layout">
+    body {
+      background-color: #E5E7EB;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ios-shadow {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-900 antialiased">
+<!-- Mobile iOS App Container -->
+<div class="max-w-[430px] mx-auto min-h-screen bg-fuw-bg flex flex-col relative shadow-2xl overflow-hidden">
+<!-- BEGIN: TopNavigationHeader -->
+<header class="bg-fuw-card border-b border-slate-200/80 sticky top-0 z-20 px-4 pt-3 pb-3.5 flex items-center gap-3">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="p-1.5 -ml-1.5 rounded-full text-fuw-navy hover:bg-slate-100 active:bg-slate-200 transition-colors" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Screen Title -->
+<h1 class="text-[17px] font-bold text-fuw-navy tracking-tight">
+        Incident Logs &amp; Contacts
+      </h1>
+</header>
+<!-- END: TopNavigationHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 overflow-y-auto px-4 py-4 space-y-5 pb-24">
+<!-- BEGIN: PastReportsSection -->
+<section data-purpose="past-reports">
+<div class="flex items-center justify-between mb-2.5">
+<h2 class="text-[15px] font-bold text-fuw-navy">Past Reports</h2>
+</div>
+<!-- Report List Cards -->
+<div class="space-y-2.5">
+<!-- Report Card 1: Medical Emergency (Resolved) -->
+<article class="bg-fuw-card rounded-xl p-3.5 ios-shadow border border-slate-100 flex items-start justify-between gap-3">
+<div class="space-y-0.5">
+<h3 class="text-[14px] font-semibold text-slate-900">Medical Emergency</h3>
+<p class="text-[12px] text-slate-500">Faculty of Science, Block B</p>
+<p class="text-[11px] text-slate-400 pt-0.5">Saturday 10:23 PM</p>
+</div>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200/70 uppercase">
+              RESOLVED
+            </span>
+</article>
+<!-- Report Card 2: Medical Emergency (Resolved) -->
+<article class="bg-fuw-card rounded-xl p-3.5 ios-shadow border border-slate-100 flex items-start justify-between gap-3">
+<div class="space-y-0.5">
+<h3 class="text-[14px] font-semibold text-slate-900">Medical Emergency</h3>
+<p class="text-[12px] text-slate-500">Faculty of Science, Block B</p>
+<p class="text-[11px] text-slate-400 pt-0.5">Ground Floor • 11:15 AM</p>
+</div>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200/70 uppercase">
+              RESOLVED
+            </span>
+</article>
+<!-- Report Card 3: Incident Emergency (Responded) -->
+<article class="bg-fuw-card rounded-xl p-3.5 ios-shadow border border-slate-100 flex items-start justify-between gap-3">
+<div class="space-y-0.5">
+<h3 class="text-[14px] font-semibold text-slate-900">Incident Emergency</h3>
+<p class="text-[12px] text-slate-500">Faculty of Science, Block B</p>
+<p class="text-[11px] text-slate-400 pt-0.5">Thursday 10:20 AM</p>
+</div>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-amber-50 text-amber-700 border border-amber-200/70 uppercase">
+              RESPONDED
+            </span>
+</article>
+</div>
+</section>
+<!-- END: PastReportsSection -->
+<!-- BEGIN: EmergencyNumbersSection -->
+<section data-purpose="emergency-numbers">
+<div class="flex items-center justify-between mb-2.5">
+<h2 class="text-[15px] font-bold text-fuw-navy">Emergency Numbers</h2>
+</div>
+<!-- 2x2 Grid of Emergency Contact Cards -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Campus Security Card -->
+<a class="bg-fuw-card rounded-xl p-3.5 ios-shadow border border-slate-100 flex flex-col items-center text-center hover:border-fuw-navy/30 active:scale-[0.98] transition-all" href="tel:94501">
+<div class="w-9 h-9 rounded-full bg-fuw-navy/10 text-fuw-navy flex items-center justify-center mb-2">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"></path>
+</svg>
+</div>
+<span class="text-[13px] font-semibold text-slate-900">Campus Security</span>
+<span class="text-[12px] font-medium text-slate-500 mt-0.5">94 501</span>
+</a>
+<!-- FUW Clinic Card -->
+<a class="bg-fuw-card rounded-xl p-3.5 ios-shadow border border-slate-100 flex flex-col items-center text-center hover:border-emerald-500/30 active:scale-[0.98] transition-all" href="tel:15310">
+<div class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"></path>
+</svg>
+</div>
+<span class="text-[13px] font-semibold text-slate-900">FUW Clinic</span>
+<span class="text-[12px] font-medium text-slate-500 mt-0.5">15,310</span>
+</a>
+<!-- Fire Marshals Card -->
+<a class="bg-fuw-card rounded-xl p-3.5 ios-shadow border border-slate-100 flex flex-col items-center text-center hover:border-fuw-crimson/30 active:scale-[0.98] transition-all" href="tel:94706">
+<div class="w-9 h-9 rounded-full bg-red-50 text-fuw-crimson flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"></path>
+</svg>
+</div>
+<span class="text-[13px] font-semibold text-slate-900">Fire Marshals</span>
+<span class="text-[12px] font-medium text-slate-500 mt-0.5">94 706</span>
+</a>
+<!-- Admin Card -->
+<a class="bg-fuw-card rounded-xl p-3.5 ios-shadow border border-slate-100 flex flex-col items-center text-center hover:border-fuw-navy/30 active:scale-[0.98] transition-all" href="tel:12578">
+<div class="w-9 h-9 rounded-full bg-slate-100 text-fuw-navy flex items-center justify-center mb-2">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"></path>
+</svg>
+</div>
+<span class="text-[13px] font-semibold text-slate-900">Admin</span>
+<span class="text-[12px] font-medium text-slate-500 mt-0.5">12,578</span>
+</a>
+</div>
+</section>
+<!-- END: EmergencyNumbersSection -->
+<!-- BEGIN: WeatherSafetyNoticeBanner -->
+<section class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start justify-between gap-3 ios-shadow" data-purpose="safety-notice" id="safety-notice-banner">
+<div class="flex items-start gap-2.5">
+<!-- Warning Triangle Icon -->
+<div class="text-amber-500 shrink-0 mt-0.5">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-[13px] font-bold text-amber-950">Weather/Safety Notice:</h3>
+<p class="text-[12px] text-amber-800 mt-0.5 leading-snug">
+              Heavy rain expected this evening. Use covered walkways near Faculty of Science.
+            </p>
+</div>
+</div>
+<!-- Dismiss Banner Button -->
+<button aria-label="Dismiss notice" class="text-amber-700 hover:text-amber-950 p-1 -mr-1 -mt-1 rounded-lg hover:bg-amber-100/70 transition-colors" id="dismiss-notice-btn" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</section>
+<!-- END: WeatherSafetyNoticeBanner -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: BottomNavigationBar -->
+<nav aria-label="Primary" class="bg-fuw-card border-t border-slate-200/90 fixed bottom-0 w-full max-w-[430px] px-4 py-2 pb-3 flex items-center justify-around z-20">
+<!-- Home Tab -->
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-fuw-navy transition-colors px-3 py-1" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+</svg>
+<span class="text-[11px] font-medium">Home</span>
+</button>
+<!-- Contacts Tab (Active) -->
+<button aria-current="page" class="flex flex-col items-center gap-1 text-fuw-crimson px-3 py-1" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path>
+</svg>
+<span class="text-[11px] font-semibold">Contacts</span>
+</button>
+<!-- Notifications Tab -->
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-fuw-navy transition-colors px-3 py-1 relative" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path>
+</svg>
+<span class="text-[11px] font-medium">Notifications</span>
+</button>
+<!-- Profile Tab -->
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-fuw-navy transition-colors px-3 py-1" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span class="text-[11px] font-medium">Profile</span>
+</button>
+</nav>
+<!-- END: BottomNavigationBar -->
+</div>
+<!-- Interactive Notice Dismissal -->
+<script data-purpose="notice-banner-dismiss">
+    document.getElementById('dismiss-notice-btn')?.addEventListener('click', function () {
+      const banner = document.getElementById('safety-notice-banner');
+      if (banner) {
+        banner.style.display = 'none';
+      }
+    });
+  </script>
+</body></html>

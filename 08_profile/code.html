@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile | FUW Emergency</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1a1c1f",
+            "background": "#f9f9fd",
+            "on-secondary-fixed": "#410002",
+            "outline": "#76777d",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#002113",
+            "on-primary-container": "#7c839b",
+            "surface-bright": "#f9f9fd",
+            "on-secondary-fixed-variant": "#93000b",
+            "surface-dim": "#d9dade",
+            "primary-fixed-dim": "#bec6e0",
+            "on-surface-variant": "#45464d",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-error": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "surface-container-highest": "#e2e2e6",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-primary-fixed": "#131b2e",
+            "inverse-surface": "#2f3034",
+            "tertiary": "#000000",
+            "primary": "#000000",
+            "on-tertiary-container": "#009668",
+            "surface-container": "#ededf1",
+            "outline-variant": "#c6c6cd",
+            "surface-variant": "#e2e2e6",
+            "on-secondary-container": "#fffbff",
+            "primary-container": "#131b2e",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-container-high": "#e8e8ec",
+            "inverse-on-surface": "#f0f0f4",
+            "surface-container-low": "#f3f3f7",
+            "inverse-primary": "#bec6e0",
+            "surface-tint": "#565e74",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#e02928",
+            "on-tertiary-fixed": "#002113",
+            "on-background": "#1a1c1f",
+            "on-tertiary": "#ffffff",
+            "secondary": "#bb0112",
+            "secondary-fixed": "#ffdad6",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb4ab",
+            "surface": "#f9f9fd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 h-16 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<button aria-label="Go back" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">Profile</h1>
+<div aria-hidden="true" class="w-10 h-10"></div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-margin py-space-md pb-24 space-y-space-lg">
+<!-- 1. Identity Card (Read-only from registration) -->
+<section aria-label="Student Identity">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-3 pb-4 border-b border-surface-container">
+<div class="flex items-center gap-3.5">
+<div class="w-14 h-14 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shrink-0">
+              AA
+            </div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Amina Abubakar</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">FUW/SCI/21/0482</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span>
+            Verified Student
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Role</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Student</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Status</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Read-only</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Department</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Computer Science (Faculty of Science)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Editable Contact Info -->
+<section aria-label="Emergency and Contact Info">
+<div class="flex items-center justify-between mb-space-sm px-1">
+<h2 class="font-title-md text-title-md text-on-surface">Emergency &amp; Contact Info</h2>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-lg text-label-lg text-secondary hover:bg-secondary-fixed/40 transition-all duration-200 active:scale-95" id="edit-contact-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+<span id="edit-btn-label">Edit</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm divide-y divide-surface-container overflow-hidden">
+<!-- Phone Number -->
+<div class="p-space-md flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container-low text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="call">call</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Phone Number</p>
+<input class="w-full bg-transparent border-0 p-0 mt-0.5 font-title-md text-title-md text-on-surface focus:ring-0 focus:outline-none" id="input-phone" readonly="" type="tel" value="+234 803 456 7890"/>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" data-icon="edit">edit</span>
+</div>
+<!-- Emergency Contact Name -->
+<div class="p-space-md flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/50 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Emergency Contact Name</p>
+<input class="w-full bg-transparent border-0 p-0 mt-0.5 font-title-md text-title-md text-on-surface focus:ring-0 focus:outline-none" id="input-ec-name" readonly="" type="text" value="Ibrahim Abubakar (Father)"/>
+</div>
+</div>
+</div>
+<!-- Emergency Contact Phone -->
+<div class="p-space-md flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/50 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_phone">contact_phone</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Emergency Contact Phone</p>
+<input class="w-full bg-transparent border-0 p-0 mt-0.5 font-title-md text-title-md text-on-surface focus:ring-0 focus:outline-none" id="input-ec-phone" readonly="" type="tel" value="+234 805 123 4567"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Quick Status & Sign Out -->
+<section aria-label="Permission Health">
+<div class="flex items-center justify-between mb-space-sm px-1">
+<h2 class="font-title-md text-title-md text-on-surface">Permission Health</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm divide-y divide-surface-container overflow-hidden">
+<!-- Location Services -->
+<div class="px-space-md py-3.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-low text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="location_on">location_on</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Location Services</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+            Enabled (Always)
+          </span>
+</div>
+<!-- Push Notifications -->
+<div class="px-space-md py-3.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-low text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications_active">notifications_active</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Push Notifications</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+            Enabled
+          </span>
+</div>
+</div>
+</section>
+<!-- Log Out Button -->
+<div class="pt-space-sm">
+<button class="w-full h-12 rounded-xl border border-secondary/30 bg-secondary-fixed/25 text-secondary font-title-md text-title-md flex items-center justify-center gap-2 hover:bg-secondary-fixed/50 transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span>Log Out</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Main Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-md dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#home">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#contacts">
+<span class="material-symbols-outlined text-[22px]" data-icon="contacts">contacts</span>
+<span class="font-label-sm text-label-sm mt-0.5">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#notifications">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-label-sm mt-0.5">Notifications</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-95" href="#profile">
+<span class="material-symbols-outlined text-[22px]" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+<script>
+    const editBtn = document.getElementById('edit-contact-btn');
+    const editLabel = document.getElementById('edit-btn-label');
+    const inputs = [
+      document.getElementById('input-phone'),
+      document.getElementById('input-ec-name'),
+      document.getElementById('input-ec-phone')
+    ];
+
+    let isEditing = false;
+
+    editBtn.addEventListener('click', () => {
+      isEditing = !isEditing;
+      editLabel.textContent = isEditing ? 'Save' : 'Edit';
+
+      inputs.forEach((input, idx) => {
+        input.readOnly = !isEditing;
+        if (isEditing) {
+          input.classList.add('bg-surface-container-low', 'px-2', 'py-1', 'rounded-lg', 'border', 'border-outline-variant');
+          if (idx === 0) input.focus();
+        } else {
+          input.classList.remove('bg-surface-container-low', 'px-2', 'py-1', 'rounded-lg', 'border', 'border-outline-variant');
+        }
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>FUW Smart Emergency Response - Welcome &amp; Authentication</title>
+<!-- Tailwind CSS v3 with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fuw-navy': '#1B2A4A',
+            'fuw-navy-dark': '#121D36',
+            'fuw-crimson': '#D32F2F',
+            'fuw-bg': '#F2F2F6',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+<style data-purpose="base-layout">
+    body {
+      background-color: #F2F2F6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#F2F2F6] text-[#1B2A4A] select-none">
+<!-- BEGIN: iOSStatusBar -->
+<header class="w-full px-6 pt-3 pb-2 flex items-center justify-between text-xs font-semibold text-gray-900" data-purpose="ios-status-bar">
+<span>9:41</span>
+<!-- Status icons: Signal, Wi-Fi, Battery -->
+<div class="flex items-center space-x-1.5">
+<svg aria-hidden="true" class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M2 22h20V2L2 22z"></path>
+</svg>
+<svg aria-hidden="true" class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 12.9 9.5 12 12 12s4.7.9 6.3 2.3l1.4-1.4C17.7 11 15 10 12 10s-5.7 1-7.7 2.9z"></path>
+</svg>
+<svg aria-hidden="true" class="w-5 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M16 7H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm4 3v4h1c.55 0 1-.45 1-1v-2c0-.55-.45-1-1-1h-1z"></path>
+</svg>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: MainWelcomeContent -->
+<main class="flex-1 flex flex-col items-center justify-center px-8 text-center" data-purpose="welcome-screen-content">
+<!-- Official Crest of Federal University Wukari -->
+<div class="mb-6 flex items-center justify-center" data-purpose="university-crest-container">
+<img alt="Official Crest of Federal University Wukari" class="w-28 h-28 object-contain rounded-full shadow-sm bg-white p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCibRGkaI6JlCGOdP1VpU9KrzO7QLf_lGh5ukbf70v0_h5ivP6uw1iwhlJwfHFFpG5XX2mb7xdwijbEC83KlOxu19kKFxw7YkhF86LTMZTF6-Z2mLEttWUHrYS4Mc0nlXmuT1MhoyCw84ywN703txrlJON6c05kQ-XaXL6g1kAaYdkYYxMvHNOPqqcf3u2YJcjmIwFv6QIW61aLIrVJpF1lqh6W-oZDNZJtaKWFmOWn"/>
+</div>
+<!-- University Name -->
+<p class="text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#1B2A4A] uppercase mb-3" data-purpose="university-name">
+      FEDERAL UNIVERSITY WUKARI
+    </p>
+<!-- Application Title -->
+<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1B2A4A] leading-tight uppercase max-w-xs" data-purpose="app-title">
+      CAMPUS EMERGENCY RESPONSE
+    </h1>
+</main>
+<!-- END: MainWelcomeContent -->
+<!-- BEGIN: ActionFooter -->
+<footer class="w-full px-6 pb-8 pt-4 flex flex-col items-center space-y-5" data-purpose="welcome-actions">
+<!-- Primary Emergency Action Button -->
+<button class="w-full max-w-sm py-4 px-6 bg-[#1B2A4A] hover:bg-[#121D36] active:scale-[0.98] text-white text-sm font-bold tracking-wider uppercase rounded-xl shadow-md transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#1B2A4A] focus:ring-offset-2" data-purpose="primary-emergency-cta" type="button">
+      TAP TO REPORT EMERGENCY
+    </button>
+<!-- Secondary Authentication Link -->
+<a class="text-sm font-medium text-gray-600 hover:text-[#1B2A4A] transition-colors" data-purpose="matric-staff-login-link" href="#login">
+      Login with Matric No. / Staff ID
+    </a>
+<!-- iOS Home Indicator -->
+<div aria-hidden="true" class="w-32 h-1 bg-gray-900/80 rounded-full mt-2" data-purpose="ios-home-indicator"></div>
+</footer>
+<!-- END: ActionFooter -->
+</body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications - FUW Emergency</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#ffb4ab",
+            "tertiary": "#000000",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-container-high": "#e8e8ec",
+            "outline-variant": "#c6c6cd",
+            "inverse-primary": "#bec6e0",
+            "surface-tint": "#565e74",
+            "primary-container": "#131b2e",
+            "secondary-container": "#e02928",
+            "on-primary-container": "#7c839b",
+            "outline": "#76777d",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#410002",
+            "secondary-fixed": "#ffdad6",
+            "on-tertiary-fixed-variant": "#005236",
+            "primary-fixed-dim": "#bec6e0",
+            "inverse-on-surface": "#f0f0f4",
+            "surface-container-highest": "#e2e2e6",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#002113",
+            "surface-container": "#ededf1",
+            "on-primary": "#ffffff",
+            "primary": "#000000",
+            "inverse-surface": "#2f3034",
+            "on-surface-variant": "#45464d",
+            "surface-bright": "#f9f9fd",
+            "surface-dim": "#d9dade",
+            "surface-variant": "#e2e2e6",
+            "on-background": "#1a1c1f",
+            "tertiary-fixed": "#6ffbbe",
+            "primary-fixed": "#dae2fd",
+            "surface": "#f9f9fd",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1f",
+            "on-tertiary-container": "#009668",
+            "on-secondary-fixed-variant": "#93000b",
+            "tertiary-container": "#002113",
+            "on-secondary-container": "#fffbff",
+            "secondary": "#bb0112",
+            "background": "#f9f9fd",
+            "surface-container-low": "#f3f3f7",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#131b2e",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 h-16 shadow-sm dark:shadow-none bg-surface-container-lowest dark:bg-inverse-surface">
+<button aria-label="Go back" class="flex items-center justify-center w-10 h-10 -ml-2 rounded-full text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface absolute left-1/2 -translate-x-1/2">Notifications</h1>
+<button class="text-label-lg font-label-lg text-secondary hover:bg-secondary-fixed/40 px-2.5 py-1.5 rounded-lg active:scale-[0.98] transition-all duration-200" id="mark-all-read-btn" type="button">
+      Mark all read
+    </button>
+</header>
+<!-- Main Content -->
+<main class="max-w-xl mx-auto px-margin pt-space-md space-y-space-lg">
+<!-- Horizontal Filter Chips -->
+<nav aria-label="Notification filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-lg font-label-lg bg-primary-container text-on-primary shadow-sm active:scale-[0.98] transition-all duration-200" data-filter="all" type="button">
+        All
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-lg font-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container active:scale-[0.98] transition-all duration-200" data-filter="emergency" type="button">
+        Emergency
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-lg font-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container active:scale-[0.98] transition-all duration-200" data-filter="updates" type="button">
+        Updates
+      </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-lg font-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container active:scale-[0.98] transition-all duration-200" data-filter="safety" type="button">
+        Safety
+      </button>
+</nav>
+<!-- Section: Today -->
+<section class="space-y-space-md" data-section="today">
+<h2 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider px-1">Today</h2>
+<div class="space-y-space-md">
+<!-- Card 1: Security En Route -->
+<article class="notification-card unread relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer active:scale-[0.99]" data-category="emergency">
+<div class="flex items-start gap-3.5">
+<div class="shrink-0 w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<div class="flex items-center gap-2 min-w-0">
+<span class="unread-dot w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+<h3 class="text-title-lg font-title-lg text-on-surface truncate">Security En Route — ETA 3 mins</h3>
+</div>
+<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-secondary text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                  LIVE
+                </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-2">
+                Officer Yusuf (FUW Patrol 2) is on the way to Faculty of Science, Block B.
+              </p>
+<span class="text-body-sm font-body-sm text-outline">2 mins ago</span>
+</div>
+</div>
+</article>
+<!-- Card 2: Weather / Safety Notice -->
+<article class="notification-card unread relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer active:scale-[0.99]" data-category="safety">
+<div class="flex items-start gap-3.5">
+<div class="shrink-0 w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="unread-dot w-2 h-2 rounded-full bg-error shrink-0"></span>
+<h3 class="text-title-lg font-title-lg text-on-surface truncate">Weather / Safety Notice</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-2">
+                Heavy rain expected this evening. Use covered walkways near Faculty of Science.
+              </p>
+<span class="text-body-sm font-body-sm text-outline">1 hour ago</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Section: Earlier -->
+<section class="space-y-space-md" data-section="earlier">
+<h2 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider px-1">Earlier</h2>
+<div class="space-y-space-md">
+<!-- Card 3: Medical Emergency Resolved -->
+<article class="notification-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer active:scale-[0.99]" data-category="updates">
+<div class="flex items-start gap-3.5">
+<div class="shrink-0 w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<h3 class="text-title-lg font-title-lg text-on-surface truncate">Medical Emergency Resolved</h3>
+<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm">
+                  RESOLVED
+                </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-2">
+                Your report at Faculty of Science, Block B has been marked RESOLVED.
+              </p>
+<span class="text-body-sm font-body-sm text-outline">Yesterday, 10:45 PM</span>
+</div>
+</div>
+</article>
+<!-- Card 4: Campus Security Drill -->
+<article class="notification-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer active:scale-[0.99]" data-category="safety">
+<div class="flex items-start gap-3.5">
+<div class="shrink-0 w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-title-lg font-title-lg text-on-surface truncate mb-1">Campus Security Drill</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-2">
+                Scheduled fire &amp; safety drill at Hostel C tomorrow at 10:00 AM.
+              </p>
+<span class="text-body-sm font-body-sm text-outline">2 days ago</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Fixed 4-Tab Bottom Navigation Bar -->
+<nav aria-label="Primary navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe shadow-md dark:shadow-none bg-surface-container-lowest dark:bg-inverse-surface">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contacts</span>
+<span class="text-label-sm font-label-sm mt-0.5">Contacts</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-fixed text-secondary rounded-xl px-3 py-1.5 active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="text-label-sm font-label-sm mt-0.5">Notifications</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.notification-card');
+      const sections = document.querySelectorAll('section[data-section]');
+      const markAllBtn = document.getElementById('mark-all-read-btn');
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+
+          filterChips.forEach(c => {
+            c.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+            c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          chip.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+
+          cards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          sections.forEach(section => {
+            const visibleCards = section.querySelectorAll('.notification-card:not(.hidden)');
+            if (visibleCards.length === 0) {
+              section.classList.add('hidden');
+            } else {
+              section.classList.remove('hidden');
+            }
+          });
+        });
+      });
+
+      if (markAllBtn) {
+        markAllBtn.addEventListener('click', () => {
+          document.querySelectorAll('.unread-dot').forEach(dot => dot.remove());
+          document.querySelectorAll('.notification-card.unread').forEach(card => {
+            card.classList.remove('unread');
+          });
+          markAllBtn.textContent = 'All read';
+          markAllBtn.classList.remove('text-secondary');
+          markAllBtn.classList.add('text-on-surface-variant');
+        });
+      }
+    })();
+  </script>
+</body></html>

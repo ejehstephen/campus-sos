@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>FUW Smart Emergency Response - Instant SOS</title>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Custom Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fuw-navy': '#1A2744',
+            'fuw-crimson': '#DC2F2F',
+            'fuw-bg': '#F2F2F6',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for SOS Pulse Animation -->
+<style data-purpose="sos-pulse-animation">
+    @keyframes sos-pulse-outer {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 0.15;
+      }
+    }
+
+    @keyframes sos-pulse-middle {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.06);
+        opacity: 0.3;
+      }
+    }
+
+    .animate-sos-outer {
+      animation: sos-pulse-outer 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .animate-sos-middle {
+      animation: sos-pulse-middle 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<!-- Custom Styles for Mobile Viewport & Scrollbar -->
+<style data-purpose="mobile-layout">
+    body {
+      background-color: #F2F2F6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-fuw-bg text-fuw-navy font-sans antialiased flex justify-center min-h-screen">
+<!-- Mobile App Shell Container -->
+<div class="w-full max-w-[430px] bg-fuw-bg min-h-screen flex flex-col relative shadow-2xl overflow-hidden">
+<!-- BEGIN: TopAppBar -->
+<header class="bg-white/95 backdrop-blur-md sticky top-0 z-30 px-4 py-3.5 flex items-center justify-between border-b border-gray-200/70">
+<!-- Hamburger Menu Button -->
+<button aria-label="Open menu" class="p-1.5 -ml-1.5 rounded-lg text-fuw-navy hover:bg-gray-100 active:scale-95 transition" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Screen Title -->
+<h1 class="text-[17px] font-bold tracking-tight text-fuw-navy">
+        Home / Instant SOS
+      </h1>
+<!-- Notification Bell Button -->
+<button aria-label="Notifications" class="p-1.5 -mr-1.5 rounded-lg text-fuw-navy hover:bg-gray-100 active:scale-95 transition relative" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<!-- Unread indicator dot -->
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-fuw-crimson rounded-full ring-2 ring-white"></span>
+</button>
+</header>
+<!-- END: TopAppBar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-5 pb-24 space-y-5">
+<!-- BEGIN: InstantSOSTrigger -->
+<section class="flex flex-col items-center justify-center py-2" data-purpose="sos-trigger-section">
+<!-- Concentric Pulsing Rings Wrapper -->
+<div class="relative flex items-center justify-center w-48 h-48">
+<!-- Outer pulsing ring -->
+<div class="absolute inset-0 rounded-full bg-fuw-crimson/20 animate-sos-outer pointer-events-none"></div>
+<!-- Middle pulsing ring -->
+<div class="absolute inset-3 rounded-full bg-fuw-crimson/30 animate-sos-middle pointer-events-none"></div>
+<!-- Primary Crimson SOS Button -->
+<button aria-label="Hold for SOS" class="relative z-10 w-36 h-36 rounded-full bg-fuw-crimson text-white shadow-[0_10px_28px_rgba(220,47,47,0.45)] flex flex-col items-center justify-center select-none active:scale-95 transition-transform duration-150 focus:outline-none" id="sos-button" type="button">
+<span class="text-[11px] font-semibold tracking-wider uppercase opacity-95">HOLD FOR</span>
+<span class="text-4xl font-extrabold tracking-tight leading-none my-0.5">SOS</span>
+<span class="text-xs font-medium opacity-90" id="sos-timer">(3s)</span>
+</button>
+</div>
+</section>
+<!-- END: InstantSOSTrigger -->
+<!-- BEGIN: CampusMicroMap -->
+<section data-purpose="campus-micro-map">
+<h2 class="text-[15px] font-bold text-fuw-navy mb-2.5">
+          Live FUW Campus Micro-Map
+        </h2>
+<!-- Map Card -->
+<div class="bg-white rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
+<!-- Stylized Campus Vector Map -->
+<div class="relative h-32 w-full bg-[#E8ECEF] overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="xMidYMid slice" viewbox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+<!-- Campus Grounds / Green Areas -->
+<rect fill="#E9ECEF" height="140" width="400"></rect>
+<path d="M0 0 L130 0 L110 75 L0 90 Z" fill="#DCE5DC"></path>
+<path d="M270 0 L400 0 L400 100 L290 80 Z" fill="#DCE5DC"></path>
+<path d="M140 95 L260 85 L270 140 L120 140 Z" fill="#DCE5DC"></path>
+<!-- Campus Buildings -->
+<rect fill="#D0D5DD" height="32" rx="4" width="52" x="28" y="20"></rect>
+<rect fill="#D0D5DD" height="26" rx="4" width="38" x="95" y="18"></rect>
+<rect fill="#CBD5E1" height="34" rx="4" width="64" x="168" y="24"></rect>
+<rect fill="#D0D5DD" height="36" rx="4" width="56" x="295" y="22"></rect>
+<rect fill="#D0D5DD" height="28" rx="4" width="58" x="45" y="96"></rect>
+<rect fill="#D0D5DD" height="30" rx="4" width="68" x="290" y="92"></rect>
+<!-- Campus Roads -->
+<path d="M-10 72 Q 140 62, 240 76 T 410 68" fill="none" stroke="#FFFFFF" stroke-width="9"></path>
+<path d="M145 -10 L 130 150" fill="none" stroke="#FFFFFF" stroke-width="7"></path>
+<path d="M268 -10 L 282 150" fill="none" stroke="#FFFFFF" stroke-width="7"></path>
+</svg>
+<!-- User Location Pin -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative flex items-center justify-center">
+<!-- Soft location accuracy radius -->
+<div class="w-14 h-14 rounded-full bg-fuw-crimson/15 border border-fuw-crimson/30"></div>
+<!-- Crimson Map Pin -->
+<div class="absolute -mt-3 drop-shadow-md">
+<svg class="w-8 h-8 text-fuw-crimson" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Location Label Footer -->
+<button class="w-full px-3.5 py-2.5 flex items-center justify-between bg-white hover:bg-gray-50 transition text-left border-t border-gray-100" type="button">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-medium text-gray-700">Near Faculty of Science</span>
+</div>
+<svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: CampusMicroMap -->
+<!-- BEGIN: QuickCategories -->
+<section data-purpose="quick-categories">
+<h2 class="text-[15px] font-bold text-fuw-navy mb-2.5">
+          Quick Categories
+        </h2>
+<!-- 3x2 Category Grid -->
+<div class="grid grid-cols-3 gap-3">
+<!-- Category 1: Medical -->
+<button class="category-card bg-white rounded-2xl p-3.5 shadow-sm border border-gray-200/80 flex flex-col items-center justify-center space-y-2 hover:border-fuw-crimson/40 active:scale-95 transition" type="button">
+<div class="w-9 h-9 rounded-xl bg-red-50 text-fuw-crimson flex items-center justify-center">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 11h-3v3h-4v-3H7v-4h3V7h4v3h3v4z"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold text-fuw-navy text-center leading-tight">Medical</span>
+</button>
+<!-- Category 2: Fire / Smoke -->
+<button class="category-card bg-white rounded-2xl p-3.5 shadow-sm border border-gray-200/80 flex flex-col items-center justify-center space-y-2 hover:border-fuw-crimson/40 active:scale-95 transition" type="button">
+<div class="w-9 h-9 rounded-xl bg-orange-50 text-fuw-crimson flex items-center justify-center">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold text-fuw-navy text-center leading-tight">Fire / Smoke</span>
+</button>
+<!-- Category 3: Security / Threat -->
+<button class="category-card bg-white rounded-2xl p-3.5 shadow-sm border border-gray-200/80 flex flex-col items-center justify-center space-y-2 hover:border-fuw-navy/40 active:scale-95 transition" type="button">
+<div class="w-9 h-9 rounded-xl bg-slate-100 text-fuw-navy flex items-center justify-center">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold text-fuw-navy text-center leading-tight">Security /<br/>Threat</span>
+</button>
+<!-- Category 4: Accident -->
+<button class="category-card bg-white rounded-2xl p-3.5 shadow-sm border border-gray-200/80 flex flex-col items-center justify-center space-y-2 hover:border-fuw-crimson/40 active:scale-95 transition" type="button">
+<div class="w-9 h-9 rounded-xl bg-red-50 text-fuw-crimson flex items-center justify-center">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold text-fuw-navy text-center leading-tight">Accident</span>
+</button>
+<!-- Category 5: Theft -->
+<button class="category-card bg-white rounded-2xl p-3.5 shadow-sm border border-gray-200/80 flex flex-col items-center justify-center space-y-2 hover:border-fuw-navy/40 active:scale-95 transition" type="button">
+<div class="w-9 h-9 rounded-xl bg-slate-100 text-fuw-navy flex items-center justify-center">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2a5 5 0 00-5 5v2H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm-3 5a3 3 0 116 0v2H9V7zm3 7a2 2 0 011 3.732V19h-2v-1.268A2 2 0 0112 14z"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold text-fuw-navy text-center leading-tight">Theft</span>
+</button>
+<!-- Category 6: Other -->
+<button class="category-card bg-white rounded-2xl p-3.5 shadow-sm border border-gray-200/80 flex flex-col items-center justify-center space-y-2 hover:border-fuw-navy/40 active:scale-95 transition" type="button">
+<div class="w-9 h-9 rounded-xl bg-slate-100 text-fuw-navy flex items-center justify-center">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold text-fuw-navy text-center leading-tight">Other</span>
+</button>
+</div>
+</section>
+<!-- END: QuickCategories -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: BottomNavigation -->
+<nav aria-label="Primary Navigation" class="bg-white/95 backdrop-blur-md border-t border-gray-200 fixed bottom-0 w-full max-w-[430px] z-30 px-2 py-2 flex items-center justify-around">
+<!-- Nav Item: Home (Active) -->
+<button class="flex flex-col items-center justify-center space-y-1 px-3 py-1 text-fuw-crimson" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+</svg>
+<span class="text-[11px] font-semibold">Home</span>
+</button>
+<!-- Nav Item: Contacts -->
+<button class="flex flex-col items-center justify-center space-y-1 px-3 py-1 text-gray-500 hover:text-fuw-navy transition" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path>
+</svg>
+<span class="text-[11px] font-medium">Contacts</span>
+</button>
+<!-- Nav Item: Notifications -->
+<button class="flex flex-col items-center justify-center space-y-1 px-3 py-1 text-gray-500 hover:text-fuw-navy transition" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path>
+</svg>
+<span class="text-[11px] font-medium">Notifications</span>
+</button>
+<!-- Nav Item: Profile -->
+<button class="flex flex-col items-center justify-center space-y-1 px-3 py-1 text-gray-500 hover:text-fuw-navy transition" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span class="text-[11px] font-medium">Profile</span>
+</button>
+</nav>
+<!-- END: BottomNavigation -->
+</div>
+<!-- Interactive SOS Hold & Category Feedback -->
+<script data-purpose="sos-interaction">
+    const sosButton = document.getElementById('sos-button');
+    const sosTimer = document.getElementById('sos-timer');
+    let holdInterval = null;
+    let countdown = 3;
+
+    const startHold = () => {
+      countdown = 3;
+      sosTimer.textContent = `(${countdown}s)`;
+      holdInterval = setInterval(() => {
+        countdown -= 1;
+        if (countdown > 0) {
+          sosTimer.textContent = `(${countdown}s)`;
+        } else {
+          clearInterval(holdInterval);
+          sosTimer.textContent = '(SENT!)';
+        }
+      }, 1000);
+    };
+
+    const cancelHold = () => {
+      clearInterval(holdInterval);
+      countdown = 3;
+      sosTimer.textContent = '(3s)';
+    };
+
+    sosButton.addEventListener('mousedown', startHold);
+    sosButton.addEventListener('touchstart', startHold, { passive: true });
+    sosButton.addEventListener('mouseup', cancelHold);
+    sosButton.addEventListener('mouseleave', cancelHold);
+    sosButton.addEventListener('touchend', cancelHold);
+  </script>
+</body></html>

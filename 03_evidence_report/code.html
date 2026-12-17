@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Report &amp; Evidence - FUW Campus Emergency Response</title>
+<!-- Tailwind CSS v3 CDN with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fuw-navy': '#1B2A4A',
+            'fuw-crimson': '#D92D20',
+            'fuw-crimson-dark': '#B42318',
+            'fuw-bg': '#F2F2F6',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="waveform-animation">
+    @keyframes pulse-bar {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    .recording-active .wave-bar {
+      animation: pulse-bar 0.8s ease-in-out infinite;
+    }
+    .recording-active .wave-bar:nth-child(odd) {
+      animation-delay: 0.2s;
+    }
+    .recording-active .wave-bar:nth-child(3n) {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+<body class="bg-fuw-bg text-slate-900 antialiased selection:bg-fuw-crimson/20">
+<!-- Mobile iOS Screen Container -->
+<div class="min-h-screen max-w-[430px] mx-auto bg-fuw-bg flex flex-col shadow-xl">
+<!-- BEGIN: TopNavigationHeader -->
+<header class="bg-white border-b border-gray-200/80 px-4 pt-3 pb-3.5 sticky top-0 z-20 flex items-center justify-between">
+<!-- Back navigation button -->
+<button aria-label="Go back" class="p-1.5 -ml-1.5 rounded-full text-slate-800 hover:bg-gray-100 active:bg-gray-200 transition-colors" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Screen Title -->
+<h1 class="text-[17px] font-semibold text-slate-900 tracking-tight">
+        Report &amp; Evidence
+      </h1>
+<!-- Spacer to keep title centered -->
+<div aria-hidden="true" class="w-8"></div>
+</header>
+<!-- END: TopNavigationHeader -->
+<!-- BEGIN: MainReportForm -->
+<main class="flex-1 px-4 py-5 space-y-5 overflow-y-auto">
+<!-- BEGIN: IncidentTypeSection -->
+<section aria-labelledby="incident-type-label">
+<label class="block text-[13px] font-semibold text-slate-700 mb-2" id="incident-type-label">
+          Incident Type
+        </label>
+<!-- Dropdown card styled with crimson tint for active emergency category -->
+<div class="relative">
+<button class="w-full bg-[#FDF2F2] border border-[#F5C2C0] rounded-xl px-3.5 py-3 flex items-center justify-between text-left shadow-sm active:scale-[0.99] transition-transform" data-purpose="incident-type-selector" id="incident-dropdown-btn" type="button">
+<div class="flex items-center gap-3">
+<!-- Red Medical Badge Icon -->
+<span class="w-7 h-7 rounded-lg bg-fuw-crimson text-white flex items-center justify-center shrink-0 shadow-xs">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"></path>
+</svg>
+</span>
+<span class="text-[15px] font-medium text-slate-900">Medical Emergency</span>
+</div>
+<!-- Chevron Down -->
+<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: IncidentTypeSection -->
+<!-- BEGIN: PhotoAttachmentSection -->
+<section aria-labelledby="photo-attachment-label">
+<label class="block text-[13px] font-semibold text-slate-700 mb-2" id="photo-attachment-label">
+          Photo Attachment
+        </label>
+<div class="flex items-center gap-3">
+<!-- Campus Building Thumbnail Preview -->
+<div class="relative w-20 h-20 rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm shrink-0">
+<img alt="Campus building incident evidence thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEANpl6DaTWIveAU9e3dQJgSr7tSUPmJ-tYZ_t4YzQ4lmjOE8PCY6OxF-TpFqGBOVmG5Rrmc7V84tgonwI3-Ia1TiteZIWJ34IAq5x5QjP69PtGn8ChjB6okTc-tVFpuLiCiUkp7KRPRq2RJVsj-oYHTrGWs0ogHa52LXcsw7V8UyZu66Xq8FQxzWu0vnGCDJveZDt2F-rx7vDm27tw7OBTpfqvQbTA4ytE3qheqtM"/>
+</div>
+<!-- Dashed Add Photo Button -->
+<button aria-label="Add photo attachment" class="w-20 h-20 rounded-xl border-2 border-dashed border-gray-300 bg-white/60 hover:bg-white flex items-center justify-center text-gray-400 hover:text-fuw-navy transition-colors active:scale-95" data-purpose="add-photo-button" type="button">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: PhotoAttachmentSection -->
+<!-- BEGIN: VoiceRecorderSection -->
+<section aria-labelledby="voice-recorder-label">
+<label class="block text-[13px] font-semibold text-slate-700 mb-2" id="voice-recorder-label">
+          Press To Record
+        </label>
+<!-- Audio recorder bar with mic trigger, waveform, and timer -->
+<div class="bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 flex items-center gap-3 shadow-sm" data-purpose="voice-recorder-card" id="recorder-container">
+<!-- Red Microphone / Record Button -->
+<button aria-label="Press to record audio" class="w-9 h-9 rounded-full bg-fuw-crimson hover:bg-fuw-crimson-dark text-white flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-all" id="record-btn" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"></path>
+<path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"></path>
+</svg>
+</button>
+<!-- Digital Audio Waveform Visualization -->
+<div aria-hidden="true" class="flex-1 flex items-center justify-between gap-[2.5px] h-7 px-1">
+<span class="wave-bar w-[2.5px] h-3 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-5 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-2.5 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-6 bg-slate-500 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-4 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-7 bg-slate-600 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-3.5 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-5 bg-slate-500 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-2 bg-slate-300 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-4 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-6 bg-slate-500 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-3 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-5 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-2.5 bg-slate-300 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-4 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-6 bg-slate-500 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-3 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-4.5 bg-slate-400 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-2 bg-slate-300 rounded-full"></span>
+<span class="wave-bar w-[2.5px] h-3.5 bg-slate-400 rounded-full"></span>
+</div>
+<!-- Recording Timer -->
+<span class="text-[13px] font-medium text-slate-600 tabular-nums shrink-0" id="record-timer">
+            00:00
+          </span>
+</div>
+</section>
+<!-- END: VoiceRecorderSection -->
+<!-- BEGIN: LocationDetailsSection -->
+<section aria-labelledby="location-details-label">
+<label class="block text-[13px] font-semibold text-slate-700 mb-2" id="location-details-label">
+          Location Details
+        </label>
+<div class="bg-white border border-gray-200 rounded-xl px-3.5 py-3 flex items-center gap-3 shadow-sm" data-purpose="location-card">
+<!-- GPS Location Pin Icon -->
+<div class="w-8 h-8 rounded-full bg-slate-100 text-fuw-navy flex items-center justify-center shrink-0">
+<svg class="w-4.5 h-4.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"></path>
+</svg>
+</div>
+<!-- Location Text -->
+<div class="min-w-0">
+<p class="text-[14px] font-semibold text-slate-900 leading-snug truncate">
+              Faculty of Science
+            </p>
+<p class="text-[12.5px] text-slate-500 leading-snug truncate">
+              Block B, Ground Floor
+            </p>
+</div>
+</div>
+</section>
+<!-- END: LocationDetailsSection -->
+<!-- BEGIN: OptionalDescriptionSection -->
+<section aria-labelledby="optional-description-label">
+<label class="block text-[13px] font-semibold text-slate-700 mb-2" for="incident-description" id="optional-description-label">
+          Optional description
+        </label>
+<textarea class="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-3 text-[14px] text-slate-800 placeholder:text-gray-400 focus:border-fuw-navy focus:ring-1 focus:ring-fuw-navy resize-none shadow-sm" id="incident-description" placeholder="Optional description" rows="4"></textarea>
+</section>
+<!-- END: OptionalDescriptionSection -->
+</main>
+<!-- END: MainReportForm -->
+<!-- BEGIN: SubmitActionFooter -->
+<footer class="p-4 pt-2 bg-fuw-bg sticky bottom-0 z-10">
+<button class="w-full bg-fuw-crimson hover:bg-fuw-crimson-dark active:scale-[0.99] text-white font-semibold text-[14px] tracking-wide uppercase py-3.5 rounded-xl shadow-md transition-all" data-purpose="submit-emergency-alert" id="submit-alert-btn" type="button">
+        SUBMIT EMERGENCY ALERT
+      </button>
+</footer>
+<!-- END: SubmitActionFooter -->
+</div>
+<!-- Interactive behavior for audio recording and alert submission -->
+<script data-purpose="report-interactions">
+    const recordBtn = document.getElementById('record-btn');
+    const recorderContainer = document.getElementById('recorder-container');
+    const recordTimer = document.getElementById('record-timer');
+    const submitBtn = document.getElementById('submit-alert-btn');
+
+    let isRecording = false;
+    let seconds = 0;
+    let timerInterval = null;
+
+    recordBtn.addEventListener('click', () => {
+      isRecording = !isRecording;
+      if (isRecording) {
+        recorderContainer.classList.add('recording-active');
+        recordBtn.classList.add('ring-4', 'ring-fuw-crimson/30');
+        timerInterval = setInterval(() => {
+          seconds += 1;
+          const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+          const secs = String(seconds % 60).padStart(2, '0');
+          recordTimer.textContent = `${mins}:${secs}`;
+        }, 1000);
+      } else {
+        recorderContainer.classList.remove('recording-active');
+        recordBtn.classList.remove('ring-4', 'ring-fuw-crimson/30');
+        clearInterval(timerInterval);
+      }
+    });
+
+    submitBtn.addEventListener('click', () => {
+      submitBtn.textContent = 'ALERT SUBMITTED';
+      submitBtn.classList.replace('bg-fuw-crimson', 'bg-fuw-navy');
+      setTimeout(() => {
+        submitBtn.textContent = 'SUBMIT EMERGENCY ALERT';
+        submitBtn.classList.replace('bg-fuw-navy', 'bg-fuw-crimson');
+      }, 2000);
+    });
+  </script>
+</body></html>
